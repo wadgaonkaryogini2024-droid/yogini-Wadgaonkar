@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Core user account information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "employer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Extended profile for students.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "education": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "portfolioLinks": { "type": "array", "items": { "type": "string" } },
+        "bio": { "type": "string" }
+      },
+      "required": ["userId"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Employer company details.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "website": { "type": "string" },
+        "industry": { "type": "string" },
+        "description": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "isApproved": { "type": "boolean" }
+      },
+      "required": ["ownerId", "name"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Job listing posted by an employer.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string" },
+        "employerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "jobType": { "type": "string", "enum": ["internship", "full-time", "part-time", "remote", "entry-level"] },
+        "location": { "type": "string" },
+        "salary": { "type": "string" },
+        "skillsRequired": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "closed"] }
+      },
+      "required": ["companyId", "employerId", "title", "jobType"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Job application submitted by a student.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "interviewing", "hired", "rejected"] },
+        "appliedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "studentId", "appliedAt"]
+    },
+    "SavedJob": {
+      "title": "Saved Job",
+      "description": "Jobs bookmarked by students.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User accounts"
+    },
+    "/studentProfiles/{userId}": {
+      "schema": "StudentProfile",
+      "description": "Student specific profile data"
+    },
+    "/companies/{companyId}": {
+      "schema": "Company",
+      "description": "Company details"
+    },
+    "/jobs/{jobId}": {
+      "schema": "Job",
+      "description": "Job listings"
+    },
+    "/applications/{applicationId}": {
+      "schema": "Application",
+      "description": "Job applications"
+    },
+    "/savedJobs/{savedJobId}": {
+      "schema": "SavedJob",
+      "description": "Saved jobs for students"
+    }
+  }
+}
